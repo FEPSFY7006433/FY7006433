@@ -1,89 +1,802 @@
 <!DOCTYPE html>
-
-<html>
-
-  <head>
-     <img src="WebBanner2026.png" alt"Banner" wdith="900" height="300"
-      <h1><b>ENG0018 Computer Laboratory 2026/27</b><h1>
-      <h2>Student URN: 7006433</h2>
-   <!DOCTYPE html>
-<html>
+<html lang="en-GB">
 <head>
-<title>Change Button Colour</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ENG0018 Foundation Year Conference Project — University of Surrey.">
+  <title>ENG0018 Conference Project | Article title to be added</title>
+
+  <!-- University worksheet H2: external W3.CSS stylesheet. -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+  <!-- University worksheet H3: Google Charts library. -->
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
+
+  <style>
+    :root {
+      --navy: #17345a;
+      --navy-deep: #102744;
+      --blue: #2f6fae;
+      --blue-light: #eaf2fa;
+      --ink: #202b38;
+      --muted: #637184;
+      --line: #dce3eb;
+      --paper: #ffffff;
+      --page: #f4f7fb;
+      --soft: #f8fafc;
+      --success: #18734b;
+      --warning-bg: #fff8e8;
+      --warning-border: #e6c777;
+      --content-width: 1040px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--navy-deep); }
+
+    .university-banner-wrap {
+      width: 100%;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .university-banner {
+      display: block;
+      width: min(100%, 1200px);
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .module-bar {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .module-bar-inner {
+      width: min(calc(100% - 40px), var(--content-width));
+      margin: 0 auto;
+      padding: 15px 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .module-name {
+      margin: 0;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+
+    .module-meta {
+      margin: 2px 0 0;
+      color: #d9e5f2;
+      font-size: .88rem;
+    }
+
+    .urn-label {
+      margin: 0;
+      color: #e9f0f8;
+      font-size: .9rem;
+      white-space: nowrap;
+    }
+
+    .page-shell {
+      width: min(calc(100% - 40px), var(--content-width));
+      margin: 34px auto 54px;
+    }
+
+    .article-hero {
+      padding: 38px 42px 36px;
+      color: #fff;
+      background: linear-gradient(125deg, var(--navy-deep), #285b8d);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(20, 48, 79, .12);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #c7d9eb;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .article-hero h1 {
+      max-width: 850px;
+      margin: 0;
+      color: #fff;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.14;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      max-width: 760px;
+      margin: 16px 0 0;
+      color: #e0eaf4;
+      font-size: 1.05rem;
+    }
+
+    .hero-note {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 6px 11px;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 999px;
+      color: #eaf2fa;
+      font-size: .78rem;
+      letter-spacing: .02em;
+    }
+
+    .content-card {
+      margin-top: 24px;
+      padding: 30px 36px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 5px 18px rgba(26, 49, 75, .035);
+    }
+
+    .toc-card {
+      display: grid;
+      grid-template-columns: minmax(180px, .7fr) 2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .toc-intro h2,
+    .section-heading {
+      margin: 0;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .toc-intro h2 { font-size: 1.25rem; }
+    .toc-intro p { margin: 8px 0 0; color: var(--muted); font-size: .91rem; }
+
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 9px 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--navy);
+      font-size: .92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+
+    .toc-list a:hover {
+      background: var(--blue-light);
+      border-color: #b9cfe4;
+      transform: translateY(-1px);
+    }
+
+    .paper-section { scroll-margin-top: 20px; }
+
+    .section-heading {
+      margin: 0 0 18px;
+      padding-left: 15px;
+      border-left: 4px solid var(--blue);
+      font-size: 1.55rem;
+      line-height: 1.3;
+    }
+
+    .paper-section h3 {
+      margin: 26px 0 9px;
+      color: var(--navy);
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .paper-section p { margin: 0 0 16px; }
+    .abstract-card { background: #fbfdff; border-left: 4px solid #9bbad8; }
+    .abstract-card p:last-child { margin-bottom: 0; }
+
+    .dev-placeholder {
+      padding: 15px 17px;
+      background: var(--warning-bg);
+      border: 1px dashed var(--warning-border);
+      border-radius: 9px;
+      color: #765b21;
+      font-size: .92rem;
+    }
+
+    .dev-placeholder strong { color: #5e4718; }
+
+    .figure-placeholder {
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 24px;
+      background: linear-gradient(135deg, #f4f7fb, #eaf1f8);
+      border: 1px dashed #aabbd0;
+      border-radius: 10px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .figure-placeholder .figure-symbol {
+      color: #6687a9;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    figure { margin: 25px 0; }
+    figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 8px; }
+    figcaption { margin-top: 9px; color: var(--muted); font-size: .88rem; text-align: center; }
+
+    .table-wrap { width: 100%; overflow-x: auto; margin: 22px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { padding: 11px 13px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--blue-light); color: var(--navy); font-weight: 700; }
+    tr:nth-child(even) td { background: #fafbfd; }
+    .table-caption { margin: 0 0 8px; color: var(--muted); font-size: .88rem; font-weight: 600; }
+
+    .chart-panel {
+      margin: 24px 0;
+      padding: 20px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+
+    .chart-panel h3 { margin-top: 0; }
+    #article-chart { width: 100%; min-height: 300px; }
+
+    .references-list { margin: 0; padding-left: 23px; }
+    .references-list li { margin: 0 0 16px; padding-left: 5px; overflow-wrap: anywhere; }
+    .references-list li:last-child { margin-bottom: 0; }
+
+    .presentation-placeholder {
+      display: flex;
+      min-height: 210px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 25px;
+      background: #f5f8fc;
+      border: 1px dashed #aabbd0;
+      border-radius: 10px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .presentation-placeholder .play-symbol { color: var(--blue); font-size: 2.5rem; line-height: 1; }
+    .presentation-video { display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto; border-radius: 10px; background: #101820; }
+
+    .word-count-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 24px;
+      padding: 15px 18px;
+      background: var(--blue-light);
+      border: 1px solid #d1e0ef;
+      border-radius: 9px;
+    }
+
+    .word-count-label { margin: 0; color: var(--navy); font-weight: 700; }
+    #totalWordCount { margin: 0; color: var(--navy); font-weight: 700; text-align: right; }
+    .word-count-note { margin: 6px 0 0; color: var(--muted); font-size: .82rem; }
+
+    .timestamp-card {
+      margin-top: 24px;
+      padding: 22px 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    #last-updated { margin: 0 0 12px; color: var(--navy); font-size: .95rem; font-weight: 600; }
+    #timestamp-status { min-height: 1.3em; margin: 7px 0 0; color: var(--muted); font-size: .82rem; }
+
+    .verify-button {
+      display: inline-block;
+      padding: 10px 17px;
+      background: var(--navy);
+      border: 0;
+      border-radius: 7px;
+      color: #fff;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s ease;
+    }
+
+    .verify-button:hover { background: var(--blue); }
+    .verify-button:disabled { opacity: .6; cursor: wait; }
+
+    .site-footer {
+      margin-top: 28px;
+      padding: 20px 10px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    .back-to-top { display: inline-block; margin-top: 8px; font-weight: 600; }
+
+    @media (max-width: 700px) {
+      .module-bar-inner { width: min(calc(100% - 28px), var(--content-width)); }
+      .page-shell { width: min(calc(100% - 24px), var(--content-width)); margin-top: 18px; }
+      .article-hero { padding: 28px 23px; border-radius: 12px; }
+      .content-card { padding: 23px 20px; }
+      .toc-card { grid-template-columns: 1fr; gap: 16px; }
+      .toc-list { grid-template-columns: 1fr; }
+      .word-count-panel { align-items: flex-start; flex-direction: column; }
+      #totalWordCount { text-align: left; }
+    }
+  </style>
 </head>
-<body>
-<button id="colorButton">Click me to change colour</button>
-<script>
-var button = document.getElementById("colorButton");
-function changeColor() {
-var randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
-button.style.backgroundColor = randomColor;
-}
-button.addEventListener("click", changeColor);
-</script>
-</body>
-  //Implement Time Stamp Feature
-<!-- ///////////////////////////////////////////////////////////////// -->
-<!-- ///////////////////////// Adding Last Update //////////////////////////// -->
-<!-- ///////////////////////////////////////////////////////////////// -->
-<div id="last-updated">Loading last update time...</div>
 
-<!-- Verify Button -->
-<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-  Verify Last Modified Time
-</button>
+<body id="top">
+  <!-- ================================================ -->
+  <!-- 1. UNIVERSITY BANNER AND MODULE INFORMATION      -->
+  <!-- ================================================ -->
+  <div class="university-banner-wrap">
+    <!-- Keep the filename here identical to the uploaded GitHub file. -->
+    <img class="university-banner" src="WebBanner2026.png" alt="University of Surrey banner">
+  </div>
 
-<script>
-  async function getLastUpdatedTime() {
-    const username = 'FEPSFY7006433';
-    const repo = 'FY7006433'
+  <header class="module-bar">
+    <div class="module-bar-inner">
+      <div>
+        <h1 class="module-name">ENG0018 Computer Laboratory 2026/27</h1>
+        <p class="module-meta">FEPS Foundation Year Conference Project</p>
+      </div>
+      <p class="urn-label">Student URN: 7006433</p>
+    </div>
+  </header>
 
-    const url = 'https://api.github.com/repos/${FEPSFY7006433}/{FY7006433}/commits';
+  <main class="page-shell">
+    <!-- ================================================ -->
+    <!-- 2. ARTICLE TITLE / INTRODUCTORY BANNER           -->
+    <!-- ================================================ -->
+    <section class="article-hero" aria-labelledby="article-title">
+      <p class="eyebrow">Engineering · Physical Sciences · Mathematics · Computing</p>
+      <h1 id="article-title">[ARTICLE TITLE TO BE ADDED]</h1>
+      <p class="hero-subtitle">[Add a concise subtitle or one-sentence introduction to the topic.]</p>
+      <span class="hero-note">Academic conference article · 2026/27</span>
+    </section>
 
-    try {
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/vnd.github.v3+json',
+    <!-- ================================================ -->
+    <!-- 3. TABLE OF CONTENTS                             -->
+    <!-- ================================================ -->
+    <nav class="content-card toc-card" aria-label="Table of contents">
+      <div class="toc-intro">
+        <h2>Contents</h2>
+        <p>Use the links to navigate directly to each section of the article and presentation.</p>
+      </div>
+      <ul class="toc-list">
+        <li><a href="#Abstract">Abstract</a></li>
+        <li><a href="#Introduction">1. Introduction</a></li>
+        <li><a href="#Analysis">2. Analysis and Discussion</a></li>
+        <li><a href="#Conclusion">3. Conclusion</a></li>
+        <li><a href="#References">References</a></li>
+        <li><a href="#Presentation">Digital Presentation</a></li>
+      </ul>
+    </nav>
+
+    <!-- ================================================ -->
+    <!-- 4. ABSTRACT                                      -->
+    <!-- Excluded from the 800–1,000-word main article count. -->
+    <!-- ================================================ -->
+    <section class="content-card paper-section abstract-card" id="Abstract">
+      <h2 class="section-heading">Abstract</h2>
+      <p class="dev-placeholder" data-exclude-from-word-count="true">
+        <strong>CONTENT TO ADD:</strong> Insert your standalone abstract here (maximum 150 words). It should summarise the topic, the key points discussed and the overall conclusion.
+      </p>
+    </section>
+
+    <!-- ================================================ -->
+    <!-- 5. MAIN ARTICLE                                  -->
+    <!-- The word counter includes these article sections -->
+    <!-- and excludes the Abstract and References.        -->
+    <!-- ================================================ -->
+    <article aria-label="Main conference article">
+      <section class="content-card paper-section" id="Introduction_InText">
+        <h2 class="section-heading" id="Introduction">1. Introduction</h2>
+        <p class="dev-placeholder" data-exclude-from-word-count="true">
+          <strong>CONTENT TO ADD:</strong> Introduce the chosen topic, explain why it matters and establish the focus of the article. Add properly linked Harvard in-text citations where sources are used.
+        </p>
+      </section>
+
+      <section class="content-card paper-section" id="Analysis_InText">
+        <h2 class="section-heading" id="Analysis">2. Analysis and Discussion</h2>
+        <p class="dev-placeholder" data-exclude-from-word-count="true">
+          <strong>CONTENT TO ADD:</strong> Develop the main discussion here. Use relevant academic sources together, explain technical terms for the intended audience, and include evidence that supports the discussion.
+        </p>
+
+        <h3>[Subheading 2.1 — to be added]</h3>
+        <p class="dev-placeholder" data-exclude-from-word-count="true">
+          <strong>CONTENT TO ADD:</strong> Add the first focused subsection of your analysis. Replace this placeholder with your own researched discussion and linked citations.
+        </p>
+
+        <!-- FIGURE PLACEHOLDER: replace this whole block with a real sourced figure. -->
+        <figure>
+          <div class="figure-placeholder dev-placeholder" data-exclude-from-word-count="true">
+            <span class="figure-symbol" aria-hidden="true">▧</span>
+            <strong>Figure 1 — image placeholder</strong>
+            <span>Replace with a relevant image saved in the GitHub repository.</span>
+            <span>Remember to cite the source and refer to the figure in the article text.</span>
+          </div>
+          <figcaption class="dev-placeholder" data-exclude-from-word-count="true">
+            Figure 1. [Insert a clear descriptive caption and source/attribution.]
+          </figcaption>
+        </figure>
+
+        <!-- TABLE PLACEHOLDER: replace the headings and cells with real article data. -->
+        <div class="table-wrap dev-placeholder" data-exclude-from-word-count="true">
+          <p class="table-caption">Table 1. [Insert descriptive table title and source.]</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">[Variable / category]</th>
+                <th scope="col">[Value / measurement]</th>
+                <th scope="col">[Explanation / source]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>[Replace]</td>
+                <td>[Replace]</td>
+                <td>[Replace]</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Development note:</strong> Replace this sample structure with real, relevant data before submission. At least one final figure or table must be informative, labelled and discussed in the article.</p>
+        </div>
+
+        <h3>[Subheading 2.2 — to be added]</h3>
+        <p class="dev-placeholder" data-exclude-from-word-count="true">
+          <strong>CONTENT TO ADD:</strong> Add another subsection if it helps the article's logical structure. Remove any unused subsection headings before submission.
+        </p>
+
+        <!-- GOOGLE CHART: add sourced data to articleChartRows in the script below. -->
+        <div class="chart-panel">
+          <h3>Interactive data visualisation</h3>
+          <div id="article-chart" aria-live="polite">
+            <p class="dev-placeholder" data-exclude-from-word-count="true">
+              The article chart will appear here once the relevant sourced data and chart labels have been added.
+            </p>
+          </div>
+          <p class="dev-placeholder" data-exclude-from-word-count="true">
+            <strong>Chart note:</strong> Add a descriptive title, axis labels, units and a source. Refer to the chart in the article text.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-card paper-section" id="Conclusion_InText">
+        <h2 class="section-heading" id="Conclusion">3. Conclusion</h2>
+        <p class="dev-placeholder" data-exclude-from-word-count="true">
+          <strong>CONTENT TO ADD:</strong> Draw together the main findings and explain the overall significance of the discussion. Do not introduce substantial new evidence here.
+        </p>
+      </section>
+    </article>
+
+    <!-- ================================================ -->
+    <!-- 6. REFERENCES                                   -->
+    <!-- Excluded from the main article word count.       -->
+    <!-- ================================================ -->
+    <section class="content-card paper-section" id="References">
+      <h2 class="section-heading">References</h2>
+      <p class="dev-placeholder" data-exclude-from-word-count="true">
+        <strong>REFERENCES TO ADD:</strong> Include at least four appropriate sources, including at least one peer-reviewed journal article. Format entries in Cite Them Right Harvard style. Link each entry to the original source where available.
+      </p>
+      <ol class="references-list">
+        <li id="ref-1" class="dev-placeholder" data-exclude-from-word-count="true">
+          [AUTHOR SURNAME], [Initial]. ([Year]) '[Article title]', <em>[Journal title]</em>, [volume]([issue]), pp. [page range]. <a href="#" aria-label="Replace with the source URL">[Replace with source URL]</a>.
+        </li>
+        <li id="ref-2" class="dev-placeholder" data-exclude-from-word-count="true">
+          [AUTHOR SURNAME], [Initial]. ([Year]) <em>[Book title]</em>. [Edition]. [Place]: [Publisher]. <a href="#" aria-label="Replace with the source URL">[Replace with source URL]</a>.
+        </li>
+        <li id="ref-3" class="dev-placeholder" data-exclude-from-word-count="true">
+          [AUTHOR / ORGANISATION] ([Year]) <em>[Webpage or report title]</em>. Available at: <a href="#" aria-label="Replace with the source URL">[Replace with source URL]</a> (Accessed: [date]).
+        </li>
+        <li id="ref-4" class="dev-placeholder" data-exclude-from-word-count="true">
+          [AUTHOR SURNAME], [Initial]. ([Year]) '[Further source title]', <em>[Publication]</em>, [publication details]. <a href="#" aria-label="Replace with the source URL">[Replace with source URL]</a>.
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================================================ -->
+    <!-- 7. DIGITAL PRESENTATION                         -->
+    <!-- Upload the final narrated MP4 and replace the    -->
+    <!-- placeholder below with the video element.       -->
+    <!-- ================================================ -->
+    <section class="content-card paper-section" id="Presentation">
+      <h2 class="section-heading">Digital Conference Presentation</h2>
+      <div class="presentation-placeholder dev-placeholder" data-exclude-from-word-count="true">
+        <span class="play-symbol" aria-hidden="true">▶</span>
+        <strong>Presentation video to be added</strong>
+        <span>Once recorded, export the PowerPoint with narration as an MP4, upload it to the repository, and embed it here.</span>
+      </div>
+      <!--
+        H4 VIDEO EMBED — when the MP4 has been uploaded, replace the placeholder above
+        with the following element and change the filename if necessary:
+
+        <video class="presentation-video" controls preload="metadata" playsinline>
+          <source src="ENG0018 Presentation.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+      -->
+    </section>
+
+    <!-- ================================================ -->
+    <!-- 8. AUTOMATIC WORD COUNT                          -->
+    <!-- Counts main article sections only. Abstract and  -->
+    <!-- references are deliberately excluded.           -->
+    <!-- ================================================ -->
+    <section class="word-count-panel" aria-live="polite">
+      <div>
+        <p class="word-count-label">Main article word count</p>
+        <p class="word-count-note">Target: 800–1,000 words. Abstract and reference list excluded.</p>
+      </div>
+      <p id="totalWordCount">Calculating word count…</p>
+    </section>
+
+    <!-- ================================================ -->
+    <!-- 9. GITHUB TIMESTAMP / VERIFICATION               -->
+    <!-- ================================================ -->
+    <section class="timestamp-card" aria-label="Submission timestamp verification">
+      <p id="last-updated" aria-live="polite">Loading last update time…</p>
+      <button id="verify-timestamp-button" class="verify-button" type="button">
+        Verify Last Modified Time
+      </button>
+      <p id="timestamp-status" aria-live="polite">The time is retrieved from the GitHub repository.</p>
+    </section>
+
+    <footer class="site-footer">
+      <p>ENG0018 Computer Laboratory · University of Surrey · 2026/27</p>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
+    </footer>
+  </main>
+
+  <script>
+    // ============================================================
+    // 10. GOOGLE CHARTS — ARTICLE-SPECIFIC DATA TO BE ADDED
+    // ============================================================
+
+    // Replace the empty array with sourced data when the article topic
+    // and suitable numerical data have been selected.
+    // Format: ['Category', numeric value] for each data row.
+    const articleChartRows = [
+      // ['Category A', 12],
+      // ['Category B', 18],
+      // ['Category C', 9]
+    ];
+
+    const articleChartSettings = {
+      title: '[Insert chart title]',
+      horizontalAxisTitle: '[Insert horizontal axis label]',
+      verticalAxisTitle: '[Insert vertical axis label and units]'
+    };
+
+    let articleChartInstance = null;
+
+    function drawArticleChart() {
+      const chartElement = document.getElementById('article-chart');
+      if (!chartElement) return;
+
+      if (!Array.isArray(articleChartRows) || articleChartRows.length === 0) {
+        chartElement.innerHTML = '<p class="dev-placeholder">The chart is ready to be populated. Add the article\'s sourced data to <code>articleChartRows</code> in the JavaScript section.</p>';
+        return;
+      }
+
+      if (!window.google || !google.visualization) {
+        chartElement.textContent = 'The chart library could not be loaded. Please check your internet connection and refresh the page.';
+        return;
+      }
+
+      const data = new google.visualization.DataTable();
+      data.addColumn('string', 'Category');
+      data.addColumn('number', 'Value');
+      data.addRows(articleChartRows);
+
+      const options = {
+        title: articleChartSettings.title,
+        height: 370,
+        width: Math.max(chartElement.clientWidth, 280),
+        legend: { position: 'none' },
+        chartArea: { left: 75, top: 55, width: '78%', height: '70%' },
+        hAxis: { title: articleChartSettings.horizontalAxisTitle, textStyle: { color: '#40536a' } },
+        vAxis: { title: articleChartSettings.verticalAxisTitle, minValue: 0, textStyle: { color: '#40536a' } },
+        colors: ['#2f6fae'],
+        backgroundColor: 'transparent'
+      };
+
+      articleChartInstance = new google.visualization.ColumnChart(chartElement);
+      articleChartInstance.draw(data, options);
+    }
+
+    // Load the Google Charts corechart package and draw the chart when ready.
+    if (window.google && google.charts) {
+      google.charts.load('current', { packages: ['corechart'] });
+      google.charts.setOnLoadCallback(drawArticleChart);
+    }
+
+    // ============================================================
+    // 11. GITHUB TIMESTAMP — BASED ON THE UNIVERSITY'S H3 CODE
+    // ============================================================
+
+    // These values are taken from the GitHub details in your supplied code.
+    const GITHUB_USERNAME = 'FEPSFY7006433';
+    const GITHUB_REPOSITORY = 'FY7006433';
+
+    async function getLastUpdatedTime() {
+      const timestampElement = document.getElementById('last-updated');
+      const statusElement = document.getElementById('timestamp-status');
+      const verifyButton = document.getElementById('verify-timestamp-button');
+
+      timestampElement.textContent = 'Checking GitHub for the latest commit…';
+      statusElement.textContent = 'Contacting the GitHub API.';
+      if (verifyButton) verifyButton.disabled = true;
+
+      // Correct GitHub REST API URL: /repos/{owner}/{repo}/commits
+      // per_page=1 requests only the newest commit in the repository.
+      const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPOSITORY}/commits?per_page=1`;
+
+      try {
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: {
+            'Accept': 'application/vnd.github.v3+json'
+          },
+          cache: 'no-store'
+        });
+
+        if (!response.ok) {
+          throw new Error(`GitHub API error: ${response.status} ${response.statusText}`);
         }
-      });
-      if (!response.ok) {
-        throw new Error('Error fetching data: ${response.status} - ${response.statusText}');
-      }
 
-      const commits = await response.json();
-      if (commits && commits.length > 0) {
-        const lastCommitDate = new Date(commits[0].commit.committer.date);
+        const commits = await response.json();
+        if (!Array.isArray(commits) || commits.length === 0 || !commits[0].commit) {
+          throw new Error('No commits were returned for this repository.');
+        }
 
-        // Displaying the time on load
-        document.getElementById('last-updated').innerText = 'Last Modified Time: $(lastCommitDate.toLocaleString()}';
-      } else {
-        document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+        const commitDateText = commits[0].commit.committer?.date || commits[0].commit.author?.date;
+        if (!commitDateText) {
+          throw new Error('The latest commit did not contain a recognised date.');
+        }
+
+        const lastCommitDate = new Date(commitDateText);
+        if (Number.isNaN(lastCommitDate.getTime())) {
+          throw new Error('GitHub returned a date that could not be read.');
+        }
+
+        // Display the time in UK local time for consistency with the submission deadline.
+        const formattedDate = lastCommitDate.toLocaleString('en-GB', {
+          timeZone: 'Europe/London',
+          dateStyle: 'long',
+          timeStyle: 'short'
+        });
+
+        timestampElement.textContent = `Last Modified Time (UK): ${formattedDate}`;
+        statusElement.textContent = 'Timestamp retrieved successfully from the GitHub API.';
+        return true;
+      } catch (error) {
+        console.error('Error fetching the last updated time:', error);
+        timestampElement.textContent = 'Unable to retrieve the last modified time.';
+        statusElement.textContent = `${error.message}. Check that the username and repository are correct and that the repository is public.`;
+        return false;
+      } finally {
+        if (verifyButton) verifyButton.disabled = false;
       }
-    } catch (error) {
-       console.error('Error fetching the last updated tinme:', error);
-       document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
     }
-    //Function to verify the last update time by re-fetching it from the API
+
     async function verifyLastUpdatedTime() {
-         document.getElementById('last-updated').innerText = 'Verifying...';
-         await getLastUpdatedTime();
-         alert("Last modified time has been successfully verified from GitHub API.");
+      const verified = await getLastUpdatedTime();
+      if (verified) {
+        alert('The last modified time has been successfully retrieved and verified from the GitHub API.');
+      }
     }
-    // Initial load to display the time on page load
-     window.onload = getLastUpdatedTime;
-    </script>
 
+    // ============================================================
+    // 12. AUTOMATIC ARTICLE WORD COUNT — H3 REQUIREMENT
+    // ============================================================
 
+    // These IDs mark the main article sections counted for the 800–1,000-word
+    // requirement. The Abstract and References are intentionally not included.
+    const WORD_COUNT_SECTION_IDS = [
+      'Introduction_InText',
+      'Analysis_InText',
+      'Conclusion_InText'
+    ];
 
+    function displayWordCount(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (!section) return 0;
 
+      // Clone the section and remove development notes/placeholders so that
+      // instructions to the author are not included in the displayed count.
+      const countableSection = section.cloneNode(true);
+      countableSection.querySelectorAll('.dev-placeholder, [data-exclude-from-word-count="true"]').forEach((element) => {
+        element.remove();
+      });
 
+      const text = countableSection.textContent.trim();
+      if (!text) return 0;
 
-  
-</html>   
-  </head>
+      // Follow the University's supplied method: split the text at whitespace.
+      return text.split(/\s+/).filter(Boolean).length;
+    }
 
- </html>
+    function displayTotalWordCount() {
+      const totalWordCountElement = document.getElementById('totalWordCount');
+      if (!totalWordCountElement) return;
+
+      const totalWordCount = WORD_COUNT_SECTION_IDS.reduce((total, sectionId) => {
+        return total + displayWordCount(sectionId);
+      }, 0);
+
+      if (totalWordCount === 0) {
+        totalWordCountElement.textContent = 'Awaiting article text';
+      } else {
+        totalWordCountElement.textContent = `Total word count: ${totalWordCount}`;
+      }
+    }
+
+    // ============================================================
+    // 13. INITIAL PAGE SET-UP — BOTH FEATURES RUN ON PAGE LOAD
+    // ============================================================
+
+    // Use separate event listeners rather than assigning window.onload twice.
+    // This prevents the timestamp and word-count functions overwriting each other.
+    document.addEventListener('DOMContentLoaded', () => {
+      getLastUpdatedTime();
+      displayTotalWordCount();
+
+      const verifyButton = document.getElementById('verify-timestamp-button');
+      if (verifyButton) {
+        verifyButton.addEventListener('click', verifyLastUpdatedTime);
+      }
+    });
+
+    // Redraw the chart if the browser window changes size and chart data exists.
+    window.addEventListener('resize', () => {
+      if (articleChartRows.length > 0 && articleChartInstance) {
+        drawArticleChart();
+      }
+    });
+  </script>
+</body>
+</html>
        
 
        
