@@ -9,9 +9,6 @@
   <!-- University worksheet H2: external W3.CSS stylesheet. -->
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
 
-  <!-- University worksheet H3: Google Charts library. -->
-  <script src="https://www.gstatic.com/charts/loader.js"></script>
-
   <style>
     :root {
       --navy: #17345a;
@@ -278,16 +275,6 @@
     tr:nth-child(even) td { background: #fafbfd; }
     .table-caption { margin: 0 0 8px; color: var(--muted); font-size: .88rem; font-weight: 600; }
 
-    .chart-panel {
-      margin: 24px 0;
-      padding: 20px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-    }
-
-    .chart-panel h3 { margin-top: 0; }
-    #article-chart { width: 100%; min-height: 300px; }
 
     .references-list { margin: 0; padding-left: 23px; }
     .references-list li { margin: 0 0 16px; padding-left: 5px; overflow-wrap: anywhere; }
@@ -577,18 +564,6 @@
         <p> In the Summer of 2027, NASA is planning to launch a two-week crewed flight in low Earth orbit. The purpose of this mission is to test out and oversee the docking procedures with spacecraft systems ahead of the much anticipated Moon landing scheduled for 2028. Artemis III will be critical to the analysis for the engineers as they are changing the Heat Shield. A enhancement was to implement better gas venting in the blocks, as well as improving and remodelling the Avcoat blocks from the previous iteration. The gas venting allows the build up of gases to dissipate more evenly and efficiently in order to prevent cracking, in addition to decreasing char loss. 
         </p>
 
-        <!-- GOOGLE CHART: add sourced data to articleChartRows in the script below. -->
-        <div class="chart-panel">
-          <h3>Interactive data visualisation</h3>
-          <div id="article-chart" aria-live="polite">
-            <p class="dev-placeholder" data-exclude-from-word-count="true">
-              The article chart will appear here once the relevant sourced data and chart labels have been added.
-            </p>
-          </div>
-          <p class="dev-placeholder" data-exclude-from-word-count="true">
-            <strong>Chart note:</strong> Add a descriptive title, axis labels, units and a source. Refer to the chart in the article text.
-          </p>
-        </div>
       </section>
 
       <section class="content-card paper-section" id="Conclusion_InText">
@@ -678,67 +653,6 @@
   </main>
 
   <script>
-    // ============================================================
-    // 10. GOOGLE CHARTS — ARTICLE-SPECIFIC DATA TO BE ADDED
-    // ============================================================
-
-    // Replace the empty array with sourced data when the article topic
-    // and suitable numerical data have been selected.
-    // Format: ['Category', numeric value] for each data row.
-    const articleChartRows = [
-      // ['Category A', 12],
-      // ['Category B', 18],
-      // ['Category C', 9]
-    ];
-
-    const articleChartSettings = {
-      title: '[Insert chart title]',
-      horizontalAxisTitle: '[Insert horizontal axis label]',
-      verticalAxisTitle: '[Insert vertical axis label and units]'
-    };
-
-    let articleChartInstance = null;
-
-    function drawArticleChart() {
-      const chartElement = document.getElementById('article-chart');
-      if (!chartElement) return;
-
-      if (!Array.isArray(articleChartRows) || articleChartRows.length === 0) {
-        chartElement.innerHTML = '<p class="dev-placeholder">The chart is ready to be populated. Add the article\'s sourced data to <code>articleChartRows</code> in the JavaScript section.</p>';
-        return;
-      }
-
-      if (!window.google || !google.visualization) {
-        chartElement.textContent = 'The chart library could not be loaded. Please check your internet connection and refresh the page.';
-        return;
-      }
-
-      const data = new google.visualization.DataTable();
-      data.addColumn('string', 'Category');
-      data.addColumn('number', 'Value');
-      data.addRows(articleChartRows);
-
-      const options = {
-        title: articleChartSettings.title,
-        height: 370,
-        width: Math.max(chartElement.clientWidth, 280),
-        legend: { position: 'none' },
-        chartArea: { left: 75, top: 55, width: '78%', height: '70%' },
-        hAxis: { title: articleChartSettings.horizontalAxisTitle, textStyle: { color: '#40536a' } },
-        vAxis: { title: articleChartSettings.verticalAxisTitle, minValue: 0, textStyle: { color: '#40536a' } },
-        colors: ['#2f6fae'],
-        backgroundColor: 'transparent'
-      };
-
-      articleChartInstance = new google.visualization.ColumnChart(chartElement);
-      articleChartInstance.draw(data, options);
-    }
-
-    // Load the Google Charts corechart package and draw the chart when ready.
-    if (window.google && google.charts) {
-      google.charts.load('current', { packages: ['corechart'] });
-      google.charts.setOnLoadCallback(drawArticleChart);
-    }
 
     // ============================================================
     // 11. GITHUB TIMESTAMP — BASED ON THE UNIVERSITY'S H3 CODE
@@ -877,12 +791,7 @@
       }
     });
 
-    // Redraw the chart if the browser window changes size and chart data exists.
-    window.addEventListener('resize', () => {
-      if (articleChartRows.length > 0 && articleChartInstance) {
-        drawArticleChart();
-      }
-    });
+
   </script>
 </body>
 </html>
