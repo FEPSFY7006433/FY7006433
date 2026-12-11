@@ -809,7 +809,9 @@
         element.remove();
       });
 
-      const text = countableSection.textContent.trim();
+      const text = countableSection.textContent
+  .replace(/\([^)]*\)|\[[^\]]*\]|\{[^}]*\}/g, '')
+  .trim();
       if (!text) return 0;
 
       // Follow the University's supplied method: split the text at whitespace.
